@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="크리스마스 카드에 메시지를 남겨 보세요.">
+  <title>크리스마스 카드</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-card">
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">크리스마스 카드</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="card-status" class="message message--info" role="status">카드를 불러오는 중입니다...</p>
+
+    <section id="card-view" class="xmas-card" aria-labelledby="card-title" hidden>
+      <h1 id="card-title" class="xmas-card__title"></h1>
+      <div id="card-body" class="xmas-card__body"></div>
+      <p id="card-signature" class="xmas-card__sig" hidden></p>
+    </section>
+
+    <section id="message-section" class="panel message-panel" aria-labelledby="message-title" hidden>
+      <h2 id="message-title">메시지 남기기</h2>
+      <form id="message-form" novalidate>
+        <div class="field">
+          <label for="visitor-name">이름 (선택)</label>
+          <input id="visitor-name" name="name" type="text" maxlength="30" autocomplete="nickname">
+        </div>
+
+        <div class="field">
+          <label for="message-body">메시지 (필수, 200자 이내)</label>
+          <textarea id="message-body" name="body" maxlength="200" rows="4" aria-describedby="body-count"></textarea>
+          <p id="body-count" class="counter">0/200자</p>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label>웹사이트 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="form-actions">
+          <button id="message-submit" type="submit" class="btn btn--primary">메시지 보내기</button>
+        </div>
+
+        <p id="message-result" class="message" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">이 카드는 방문 기록을 남깁니다.</footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/card.js"></script>
+</body>
+</html>

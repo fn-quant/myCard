@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="크리스마스 카드 로그인 또는 회원가입">
+  <title>로그인 · 크리스마스 카드</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-login">
+  <header class="site-header">
+    <div class="container container--narrow">
+      <p class="eyebrow"><a href="index.html">크리스마스 카드</a></p>
+    </div>
+  </header>
+
+  <main class="container container--narrow">
+    <section class="panel" aria-labelledby="auth-title">
+      <h1 id="auth-title">로그인</h1>
+
+      <div class="tabs" role="tablist" aria-label="로그인 또는 회원가입 선택">
+        <button type="button" role="tab" class="tab" id="tab-login" data-mode="login" aria-controls="auth-form" aria-selected="true">로그인</button>
+        <button type="button" role="tab" class="tab" id="tab-register" data-mode="register" aria-controls="auth-form" aria-selected="false">회원가입</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label for="email">이메일</label>
+          <input id="email" name="email" type="email" autocomplete="username" required maxlength="254" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="password">비밀번호</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="password-hint">
+          <p id="password-hint" class="hint" hidden>비밀번호는 8자 이상으로 입력해 주세요.</p>
+        </div>
+
+        <div class="form-actions">
+          <button id="auth-submit" type="submit" class="btn btn--primary btn--block">로그인</button>
+        </div>
+
+        <p id="form-message" class="message" role="alert" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">이 카드는 방문 기록을 남깁니다.</footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

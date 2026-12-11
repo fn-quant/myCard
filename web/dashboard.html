@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="내 크리스마스 카드 방문 기록과 메시지 관리">
+  <title>내 카드 대시보드 · 크리스마스 카드</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-dashboard">
+  <header class="site-header">
+    <div class="container header-row">
+      <div>
+        <p class="eyebrow">내 카드 대시보드</p>
+        <h1>내 크리스마스 카드</h1>
+        <p id="owner-email" class="muted">계정 정보를 불러오는 중...</p>
+      </div>
+      <button id="logout-btn" type="button" class="btn btn--ghost">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="page-message" class="message" role="alert" hidden></p>
+
+    <section class="panel" aria-labelledby="share-title">
+      <h2 id="share-title">공개 카드 주소</h2>
+      <p class="hint">이 주소를 공유하면 방문자가 카드를 보고 메시지를 남길 수 있어요.</p>
+      <div class="share-row">
+        <label for="public-url" class="sr-only">공개 카드 URL</label>
+        <input id="public-url" type="text" readonly>
+        <button id="copy-btn" type="button" class="btn btn--secondary">URL 복사</button>
+      </div>
+      <p id="copy-message" class="message" role="status" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="stats-title">
+      <div class="section-head">
+        <h2 id="stats-title">방문 현황</h2>
+        <fieldset class="range">
+          <legend class="sr-only">기간 선택</legend>
+          <input type="radio" name="range" id="range-today" value="today">
+          <label for="range-today">오늘</label>
+          <input type="radio" name="range" id="range-7d" value="7d" checked>
+          <label for="range-7d">최근 7일</label>
+          <input type="radio" name="range" id="range-all" value="all">
+          <label for="range-all">전체</label>
+        </fieldset>
+      </div>
+
+      <div class="stats">
+        <article class="stat">
+          <p class="stat__label">총 방문</p>
+          <p id="stat-total" class="stat__value">-</p>
+        </article>
+        <article class="stat stat--red">
+          <p class="stat__label">고유 방문자</p>
+          <p id="stat-unique" class="stat__value">-</p>
+        </article>
+        <article class="stat">
+          <p class="stat__label">새 메시지</p>
+          <p id="stat-new" class="stat__value">-</p>
+        </article>
+        <article class="stat stat--red">
+          <p class="stat__label">안 읽은 메시지</p>
+          <p id="stat-unread" class="stat__value">-</p>
+        </article>
+      </div>
+
+      <h3>일별 방문 추이</h3>
+      <div class="chart-wrap">
+        <ol id="chart" class="chart" aria-label="일별 방문 추이"></ol>
+      </div>
+      <p id="chart-empty" class="empty" hidden>표시할 방문 기록이 없습니다.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="visits-title">
+      <h2 id="visits-title">방문 기록</h2>
+      <p id="visits-count" class="muted" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">방문 기록 목록</caption>
+          <thead>
+            <tr>
+              <th scope="col">시각</th>
+              <th scope="col">방문자 ID</th>
+              <th scope="col">유입 경로</th>
+              <th scope="col">기기</th>
+            </tr>
+          </thead>
+          <tbody id="visits-body"></tbody>
+        </table>
+      </div>
+      <p id="visits-empty" class="empty" hidden>방문 기록이 없습니다.</p>
+      <div class="more-row">
+        <button id="visits-more" type="button" class="btn btn--ghost" hidden>방문 기록 더 보기</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="messages-title">
+      <div class="section-head">
+        <h2 id="messages-title" tabindex="-1">메시지</h2>
+        <label class="check">
+          <input id="unread-only" type="checkbox">
+          안 읽은 메시지만 보기
+        </label>
+      </div>
+      <ul id="messages-list" class="message-list"></ul>
+      <p id="messages-empty" class="empty" hidden>메시지가 없습니다.</p>
+      <div class="more-row">
+        <button id="messages-more" type="button" class="btn btn--ghost" hidden>메시지 더 보기</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="edit-title">
+      <h2 id="edit-title">카드 편집</h2>
+      <form id="card-form" novalidate>
+        <div class="field">
+          <label for="card-title-input">제목 (최대 100자)</label>
+          <input id="card-title-input" type="text" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="card-body-input">본문 (최대 2000자)</label>
+          <textarea id="card-body-input" rows="8" maxlength="2000" aria-describedby="card-body-count"></textarea>
+          <p id="card-body-count" class="counter">0/2000자</p>
+        </div>
+        <div class="field">
+          <label for="card-sig-input">서명 (최대 50자)</label>
+          <input id="card-sig-input" type="text" maxlength="50">
+        </div>
+        <div class="form-actions">
+          <button id="card-save" type="submit" class="btn btn--primary">저장</button>
+          <p id="card-message" class="message" role="status" hidden></p>
+        </div>
+        <p class="hint">마지막 저장: <span id="card-updated">-</span></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">이 카드는 방문 기록을 남깁니다.</footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
